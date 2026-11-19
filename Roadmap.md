@@ -5,7 +5,7 @@ the packaging gate. It is not an optimizer.
 
 ## Done in the baseline
 
-- NoETL 5.3.2 local playbook with nine shell steps and provenance.
+- NoETL 5.3.2 local playbook with eleven shell steps and provenance. The literal CLI command is `tests/test_playbook_cli.py` and CI job `cli-default`.
 - Import of an on-disk baseline by path and SHA-256, without copying it into git.
 - Structural kickmix fixtures that cannot be marked verified.
 - Invsqrt cost from kickmix counts, source labeled, leaderboard left null.
@@ -21,17 +21,32 @@ the packaging gate. It is not an optimizer.
 2. [Issue 4](https://github.com/noetl/quantum/issues/4). Call that entry point.
    Set `competition_verified` only from it. Keep salt notes: a local salt is
    not the leaderboard salt.
-3. [Issue 5](https://github.com/noetl/quantum/issues/5). Diff
-   `verifiers/` metric code against FR-006, FR-007, and FR-008. Close the
-   spec markers only when that code agrees. Until then dqi `R(ε)` and
-   dfthcsos `λ_eff` stay unapplied.
+3. [Issue 5](https://github.com/noetl/quantum/issues/5). A PASS JSON `score`
+   from the official script is now the authoritative task cost (FR-004).
+   Diff `verifiers/` metric code against FR-006, FR-007, and FR-008 before
+   closing those markers. Until then dqi `R(ε)` and dfthcsos `λ_eff` stay
+   unapplied, and the hub geometric mean is not `leaderboard_score`.
 4. [Issue 7](https://github.com/noetl/quantum/issues/7). After verification
    can pass, let the package step call `vqcc.packaging` on the accepted files.
-5. [Issue 3](https://github.com/noetl/quantum/issues/3) and
-   [issue 9](https://github.com/noetl/quantum/issues/9). Replace
-   `tasks/*/generate.py` refusals with generators that emit kickmix circuits,
-   keep the previous accepted artifact when the verifier rejects a proposal,
-   and log only measured costs.
+5. [Issue 9](https://github.com/noetl/quantum/issues/9). The optimization
+   loop is in `playbooks/vqcc_optimize.yaml`. It starts from a verified
+   baseline, rewrites one task, and keeps the candidate only when the
+   official verifier accepts a strictly lower JSON score. A candidate is
+   written when the charged weight or the qubit count drops. `tasks/*/generate.py`
+   still refuses to write a circuit, because that path is "build a new
+   circuit," not "rewrite a verified one."
+6. [Issue 19](https://github.com/noetl/quantum/issues/19). The optimize step
+   profiles the input and can factor a repeated clean AND or reuse a
+   scratch id after a verified reset. Version 9 (run
+   `20261113T015716Z-fea5b448`) retained invsqrt at Q 259 and left dqi and
+   dfthcsos on the version 8 scores. Shared-control factoring and
+   AND-uncompute applied 0 times. The next lever is dqi Toffoli reduction:
+   find out why those transforms do not fire. See
+   [Current work](Tutorial-07-Current-Work) and
+   [Circuit structure](Circuit-Structure).
+6. [Issue 3](https://github.com/noetl/quantum/issues/3). Competition-quality
+   generators, as opposed to peephole rewrites of a baseline, are still not
+   implemented.
 
 ## Explicitly out of scope until someone asks
 
