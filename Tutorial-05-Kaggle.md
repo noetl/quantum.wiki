@@ -90,7 +90,7 @@ not an upload.
 Sharing privately outside the team is outside the rules the hub states and
 outside constitution principle on competition boundaries. The Kaggle rules
 page itself was rate-limited when the brief was written, so the daily
-submission cap in [the brief](https://github.com/noetl/quantum/blob/main/docs/brief.md) remains a hub statement.
+submission cap in [the brief](../brief.md) remains a hub statement.
 
 ## What to paste back
 

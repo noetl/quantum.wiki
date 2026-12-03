@@ -84,7 +84,7 @@ CI repeats through `scripts/validate_playbooks.py`:
 | Previous digest | `sha256:29b2831fdd2444fab0bbc8915283a22ac86532393111f3a3cdad782bf6b1c4be` on server 3.156.2 (2026-11-11). Before that, `sha256:de6519f1f025dcb0e4743e321cff30e8ac4800d38acaaecf8249c00a13ab9ad6` on server 3.156.1 (2026-11-10) and server 3.156.0 / 3.153.0 earlier. |
 
 The digest and the server version are copied from
-[docs/dsl/README.md](https://github.com/noetl/quantum/blob/main/docs/dsl/README.md) and from the comments at the top of
+[docs/dsl/README.md](../dsl/README.md) and from the comments at the top of
 each playbook. The 2026-11-13 row is a live recheck. The playbook steps
 were not rewritten.
 

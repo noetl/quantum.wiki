@@ -13,7 +13,7 @@ The job is three circuits, each cheaper than Google's reference, that still
 pass that task's verifier. Cheaper means a lower task cost. `Q`, the qubit
 count, multiplies every cost, and on dqi it is squared.
 
-The three tasks, from [the brief](https://github.com/noetl/quantum/blob/main/docs/brief.md) and user story 1 through user
+The three tasks, from [the brief](../brief.md) and user story 1 through user
 story 3 in `specs/001-noetl-pipeline/spec.md`:
 
 | Task | What it is | File the verifier scores |
@@ -40,12 +40,12 @@ repository was written from: task statements, the cost write-ups, the
 submission layout, and the rules summary. Claims that page marks
 **unconfirmed** stay marked that way. When the hub and the companion paper
 [arXiv:2610.23832](https://arxiv.org/abs/2610.23832) disagree, both readings
-stay on the page. The spec records the three disagreements that still block
-a default formula as FR-006, FR-007, and FR-008. See
+stay on the page. The spec recorded three disagreements as FR-006, FR-007, and FR-008. The
+official verifier source settled them on 2026-12-02 (FR-008 with a residual). See
 [Open questions](Tutorial-09-Open-Questions).
 
 Bot activity is on <https://dg-create.com/tower/>. What that page shows is
-[docs/tower.md](https://github.com/noetl/quantum/blob/main/docs/tower.md).
+[docs/tower.md](../tower.md).
 
 ## Why NoETL
 
